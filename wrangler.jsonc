@@ -1,7 +1,9 @@
 {
     "$schema": "./node_modules/wrangler/config-schema.json",
-    "name": "bark-worker",
+    "name": "bark",
     "main": "main.js",
+    "workers_dev": true,
+    "preview_urls": false,
     "compatibility_date": "2026-12-17",
     "compatibility_flags": ["nodejs_compat"],
     "upload_source_maps": true,
