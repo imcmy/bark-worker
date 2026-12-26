@@ -15,7 +15,7 @@
     "d1_databases": [
         {
             "binding": "database",
-            "database_name": "database-bark"
+            "database_name": "bark"
         }
     ],
     "triggers": { "crons": ["17 * * * *"] },

@@ -44,7 +44,7 @@ Bark-Worker is a [Bark-Server](https://github.com/Finb/bark-server) implenmentio
 
 ### Cloudflare D1
 
-Follow the [fresh D1 setup guide](doc/d1.md). Create `database-bark` and set the Worker secret `APNS_PRIVATE_KEY` before connecting Cloudflare Workers Builds to `master`. Use `npm ci && npm test` to build and `npm run deploy` to apply migrations and deploy. Enrollment is disabled by default.
+Follow the [fresh D1 setup guide](doc/d1.md). Create `bark` and set the Worker secret `APNS_PRIVATE_KEY` before connecting Cloudflare Workers Builds to `master`. Use `npm ci && npm test` to build and `npm run deploy` to apply migrations and deploy. Enrollment is disabled by default.
 
 ### Cloudflare KV Version
 

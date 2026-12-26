@@ -44,7 +44,7 @@ Bark-Worker 是一个 [Bark-Server](https://github.com/Finb/bark-server) 在 Clo
 
 ### Cloudflare D1
 
-请阅读 [D1 全新部署指南](doc/d1.md)。先创建空数据库 `database-bark`，在 Worker 中设置密钥 `APNS_PRIVATE_KEY`，再将 Cloudflare Workers Builds 连接到 `master` 分支。构建命令为 `npm ci && npm test`，部署命令为 `npm run deploy`，部署前会自动执行数据库迁移。仅在注册设备时临时设置 `ALLOW_NEW_DEVICE=true`。
+请阅读 [D1 全新部署指南](doc/d1.md)。先创建空数据库 `bark`，在 Worker 中设置密钥 `APNS_PRIVATE_KEY`，再将 Cloudflare Workers Builds 连接到 `master` 分支。构建命令为 `npm ci && npm test`，部署命令为 `npm run deploy`，部署前会自动执行数据库迁移。仅在注册设备时临时设置 `ALLOW_NEW_DEVICE=true`。
 
 ### Cloudflare KV 版本
 
