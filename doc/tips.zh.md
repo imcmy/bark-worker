@@ -25,36 +25,9 @@ meSud8TZYBoyAi6cKuBNLi  00fc13adff785122b4ad28809a3420982341241421348097878e577c
 
 这样, 就可以使用自定义的Key向设备发送信息
 
-## 自定义根路径
+## 根路径与认证
 
-修改 `rootPath` 为需要的路径:
-
-```diff
- // 根路径
--- const rootPath = '/'
-++ const rootPath = '/custome-path/'
-```
-
-> [!NOTE]
-> 注意 `rootPath` 的开头和结尾必须是 `/`,使用时 API 地址从 `https://SERVER_ADDRESS` 改为 `https://SERVER_ADDRESS/custome-path`,注意填在 Bark APP 中不要带最后的 `/`。
-
-此功能可配合Cloudflare Routes实现防御.
-
-<!-- <p align="center">
-    <img src="images/tips/Screenshot from 2024-06-16 00-11-33.png" width="500">
-</p> -->
-
-## Basic Auth
-按如下方式设置 `basicAuth`:
-```
-const basicAuth = 'username:password'
-```
-
-<p align="center">
-    <img src="images/tips/Screenshot from 2024-09-18 18-13-07.png">
-</p>
-
-在发送请求时需要设置Header中的 `Authorization` 为 `Basic base64(username:password)`
+使用 Worker 变量 `ROOT_PATH` 和密钥 `BASIC_AUTH`。D1 支持独立的 `REGISTRATION_AUTH` 密钥。请参阅 [D1 全新部署指南](d1.md)。
 
 ## D1 数据库 Console 管理
 
@@ -98,12 +71,4 @@ FROM (
     FROM devices
 ) AS new_ids
 WHERE devices.id = new_ids.id;
-```
-
-## D1 Worker 报错
-
-初次部署时, 如果数据库为空, 由于db.exec()的延时, 可能导致Query空数据库, 此时访问能访问数据库的API直到数据库创建完成即可
-
-```
-curl https://SERVER_ADDRESS/info
 ```

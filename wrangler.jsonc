@@ -1,26 +1,33 @@
 {
+    "$schema": "./node_modules/wrangler/config-schema.json",
     "name": "bark-worker",
     "main": "main.js",
-    "compatibility_date": "2026-03-01",
-    "compatibility_flags": [
-        "nodejs_compat"
-    ],
+    "compatibility_date": "2026-12-17",
+    "compatibility_flags": ["nodejs_compat"],
+    "upload_source_maps": true,
+    "version_metadata": { "binding": "VERSION" },
     "observability": {
-        "enabled": true
+        "enabled": true,
+        "redact_query_string": true,
+        "logs": { "enabled": true, "invocation_logs": false },
+        "traces": { "enabled": false }
     },
     "d1_databases": [
         {
             "binding": "database",
-            "database_name": "database-bark",
-            "database_id": "<unique-ID-for-your-database>"
+            "database_name": "database-bark"
         }
     ],
+    "triggers": { "crons": ["17 * * * *"] },
+    "ratelimits": [
+        { "name": "REGISTER_LIMIT", "namespace_id": "24801", "simple": { "limit": 30, "period": 60 } },
+        { "name": "MCP_LIMIT", "namespace_id": "24802", "simple": { "limit": 120, "period": 60 } },
+        { "name": "REQUEST_LIMIT", "namespace_id": "24803", "simple": { "limit": 180, "period": 60 } },
+        { "name": "DELIVERY_LIMIT", "namespace_id": "24804", "simple": { "limit": 240, "period": 60 } }
+    ],
+    "secrets": { "required": ["APNS_PRIVATE_KEY"] },
     "keep_vars": true,
-    "vars": {
-        "ALLOW_NEW_DEVICE": "true",
-        "ALLOW_QUERY_NUMS": "true",
-        "ROOT_PATH": "/",
-        // "DATABASE_INITIALIZED_FLAG": "true",
-        // "BASIC_AUTH": "",
-    }
+    // ALLOW_NEW_DEVICE and ALLOW_QUERY_NUMS default to false in code.
+    // Configure them on the Worker to avoid overwriting dashboard settings.
+    "vars": {}
 }

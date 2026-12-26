@@ -25,36 +25,9 @@ meSud8TZYBoyAi6cKuBNLi  00fc13adff785122b4ad28809a3420982341241421348097878e577c
 
 So You Can use Both Keys to push message to your device.
 
-## Custom Root Path
+## Root path and authentication
 
-Modify `rootPath` as follow:
-
-```diff
- // Root Path
--- const rootPath = '/'
-++ const rootPath = '/custome-path/'
-```
-
-> [!NOTE]
-> Note `rootPath` must start with `/` and end with `/`, use `https://SERVER_ADDRESS` instead of `https://SERVER_ADDRESS/custome-path`.
-
-This feature can be used with Cloudflare Routes.
-
-<!-- <p align="center">
-    <img src="images/tips/Screenshot from 2024-06-16 00-11-33.png" width="500">
-</p> -->
-
-## Basic Auth
-Set `basicAuth` as follow:
-```
-const basicAuth = 'username:password'
-```
-
-<p align="center">
-    <img src="images/tips/Screenshot from 2024-09-18 18-13-07.png">
-</p>
-
-When send a request, a header `Authorization` need to be set with `Basic base64(username:password)`.
+Use the Worker variable `ROOT_PATH` and secret `BASIC_AUTH`. D1 also supports a separate `REGISTRATION_AUTH` secret. See the [D1 setup guide](d1.md).
 
 ## D1 Database Console Management
 
@@ -98,12 +71,4 @@ FROM (
     FROM devices
 ) AS new_ids
 WHERE devices.id = new_ids.id;
-```
-
-## D1 Worker Exception
-
-On first deploy, D1 Version may throw Worker Exception, request API that can access Database can solve this.
-
-```
-curl https://SERVER_ADDRESS/info
 ```

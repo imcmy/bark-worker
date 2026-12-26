@@ -15,16 +15,16 @@
         "dash": true
     },
     "devDependencies": {
-        "wrangler": "^4.84.1"
+        "miniflare": "5.20261217.1",
+        "wrangler": "4.177.0"
     },
     "scripts": {
         "test": "node --test",
         "cf-typegen": "wrangler types",
         "db:migrate": "wrangler d1 migrations apply database --local",
         "db:migrate:remote": "wrangler d1 migrations apply database --remote",
-        "deploy": "wrangler deploy",
+        "deploy": "npm run db:migrate:remote && wrangler deploy",
         "dev": "wrangler dev",
-        "predeploy": "npm run db:migrate:remote",
         "preview": "wrangler dev"
     }
 }

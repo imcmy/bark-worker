@@ -2,3 +2,8 @@
 .vscode
 node_modules
 .DS_Store
+.dev.vars*
+.env*
+worker-configuration.d.ts
+*.p8
+.secrets*.json
